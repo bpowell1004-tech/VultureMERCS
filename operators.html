@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operators – Vultures</title>
+  <link rel="icon" href="img/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo-wrap" href="index.html" aria-label="Go to Home">
+      <img src="img/logo.png" class="logo" alt="Vultures Logo"/>
+      <div class="brand">
+        <h1>Vultures Mercenary Company</h1>
+        <p class="tagline">“Shift. Strike. Succeed.”</p>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="contracts.html">Contracts</a></li>
+        <li><a href="operators.html">Operators</a></li>
+        <li><a href="sales.html">Sales Division</a></li>
+        <li><a href="leadership.html">Leadership</a></li>
+        <li><a href="ranks.html">Ranks & Roles</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="terms.html" target="_blank">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+
+<section class="section">
+  <img class="banner" src="img/poster_operators.webp" alt="Join the Vultures Operators Division">
+  <div class="card">
+    <h2>Join the Operators</h2>
+    <p><strong>Requirements:</strong> 18+ • Working microphone • Discord comms • RP‑only • Agree to Terms • Basic training required before deployment.</p>
+    <form class="card" action="/api/submit" method="POST">
+      <input type="hidden" name="form" value="Operator Recruitment" />
+      <div class="grid2">
+        <label>PSN <input type="text" name="psn" required /></label>
+        <label>Discord <input type="text" name="discord" required /></label>
+        <label>Are you 18+?
+          <select name="is_18" required><option value="">Select…</option><option>Yes</option><option>No</option></select>
+        </label>
+        <label>Working Mic?
+          <select name="has_mic" required><option value="">Select…</option><option>Yes</option><option>No</option></select>
+        </label>
+      </div>
+      <label>Why do you want to join? <textarea name="why" rows="3" required></textarea></label>
+
+      <div class="handbook">
+        <h3>Operator Terms & Agreement</h3>
+        <p class="muted">This section applies to Operators only and is not shown to clients.</p>
+        <label><input type="checkbox" name="agree_terms" value="yes" required /> I agree to the Vultures’ Terms & Conditions and Payment Policy.</label>
+        <label><input type="checkbox" name="agree_rp" value="yes" required /> I understand all Vultures activities are for roleplay purposes only.</label>
+        <label><input type="checkbox" name="agree_training" value="yes" required /> I will complete Basic Training (comms, ROE, safety) before deployment.</label>
+        <label><input type="checkbox" name="agree_gear" value="yes" required /> I will maintain my own gear; the Company does not supply personal equipment.</label>
+        <label><input type="checkbox" name="agree_roe" value="yes" required /> I will follow the Vultures’ Rules of Engagement (ROE).</label>
+        <label><input type="checkbox" name="agree_status" value="yes" required /> I understand failure to comply may result in termination of Operator status.</label>
+        <label><input type="checkbox" name="agree_exclusive" value="yes" required /> I am applying for Operator only (Sales is an exclusive role).</label>
+      </div>
+
+      <button type="submit">Submit Operator Application</button>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <small>&copy; <span id="year"></span> Vultures Mercenary Company</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+</body>
+</html>

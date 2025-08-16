@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contracts – Vultures</title>
+  <link rel="icon" href="img/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo-wrap" href="index.html" aria-label="Go to Home">
+      <img src="img/logo.png" class="logo" alt="Vultures Logo"/>
+      <div class="brand">
+        <h1>Vultures Mercenary Company</h1>
+        <p class="tagline">“Shift. Strike. Succeed.”</p>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="contracts.html">Contracts</a></li>
+        <li><a href="operators.html">Operators</a></li>
+        <li><a href="sales.html">Sales Division</a></li>
+        <li><a href="leadership.html">Leadership</a></li>
+        <li><a href="ranks.html">Ranks & Roles</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="terms.html" target="_blank">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+
+<section class="section card">
+  <h2>Contracts</h2>
+  <p>Estimator logic: <strong>Total = base × risk × operators factor × day factor</strong>. Deposit = <strong>50%</strong>. Split is itemized below and sent to Discord.</p>
+  <form id="contract-form" class="card" action="/api/submit" method="POST">
+    <input type="hidden" name="form" value="Contract Submission" />
+    <div class="grid2">
+      <label>Mission
+        <select name="mission" required>
+          <option value="">Select…</option>
+          <option>Convoy Escort</option>
+          <option>Recon & Surveillance</option>
+          <option>Raid & Sabotage</option>
+          <option>Extraction & Rescue</option>
+          <option>Bounty Hunting</option>
+          <option>Settlement Defense</option>
+          <option>Training & Tactical Support</option>
+          <option>Custom Operations</option>
+        </select>
+      </label>
+      <label>Risk
+        <select name="risk" id="risk" required>
+          <option value="">Select…</option>
+          <option value="low">Low ×1.00</option>
+          <option value="medium">Med ×1.25</option>
+          <option value="high">High ×1.50</option>
+          <option value="ultra">Ultra ×2.00</option>
+        </select>
+      </label>
+      <label>Operators (1–4)
+        <input type="number" name="operators" id="operators" min="1" max="4" required />
+      </label>
+      <label>In‑game Days (1–3)
+        <input type="number" name="days" id="days" min="1" max="3" required />
+      </label>
+      <label>Client PSN <input type="text" name="client_psn" required /></label>
+      <label>Discord <input type="text" name="discord" required /></label>
+      <label>Sales Rep involved?
+        <select name="has_sales_rep" id="has_sales_rep" required>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label id="sales_psn_wrap" style="display:none">Sales Rep PSN
+        <input type="text" name="sales_psn" id="sales_psn" />
+      </label>
+    </div>
+    <label>Notes / Objectives / Location
+      <textarea name="notes" rows="3"></textarea>
+    </label>
+
+    <div class="est">
+      <div><strong>Total:</strong> <span id="est-total">0</span> caps</div>
+      <div><strong>Deposit (50%):</strong> <span id="est-deposit">0</span> caps</div>
+      <div class="split">
+        <div>Patriarch (20%): <span id="est-patriarch">0</span></div>
+        <div>Overseer (5%): <span id="est-overseer">0</span></div>
+        <div>Company (5%): <span id="est-company">0</span></div>
+        <div>Sales Rep (10% if provided): <span id="est-sales">0</span></div>
+        <div>Operators pool: <span id="est-op-pool">0</span></div>
+        <div>Per‑Operator: <span id="est-per-op">0</span></div>
+      </div>
+    </div>
+
+    <div class="terms-inline">
+      <a href="terms.html" target="_blank">Read Terms & Conditions</a>
+      <label><input type="checkbox" name="terms_agree" value="yes" required/> I agree to the Terms & Conditions.</label>
+    </div>
+
+    <button type="submit">Submit Contract</button>
+  </form>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <small>&copy; <span id="year"></span> Vultures Mercenary Company</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+</body>
+</html>

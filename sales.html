@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Division – Vultures</title>
+  <link rel="icon" href="img/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo-wrap" href="index.html" aria-label="Go to Home">
+      <img src="img/logo.png" class="logo" alt="Vultures Logo"/>
+      <div class="brand">
+        <h1>Vultures Mercenary Company</h1>
+        <p class="tagline">“Shift. Strike. Succeed.”</p>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="contracts.html">Contracts</a></li>
+        <li><a href="operators.html">Operators</a></li>
+        <li><a href="sales.html">Sales Division</a></li>
+        <li><a href="leadership.html">Leadership</a></li>
+        <li><a href="ranks.html">Ranks & Roles</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="terms.html" target="_blank">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+
+<section class="section">
+  <img class="banner" src="img/poster_sales.webp" alt="Join the Sales Division">
+  <div class="card">
+    <h2>Sales Division</h2>
+    <p><strong>Requirements:</strong> 18+ • Working microphone • Discord comms • RP‑only • Exclusive role (cannot be Operator) • 10% commission only on contracts you personally secure.</p>
+    <form class="card" action="/api/submit" method="POST">
+      <input type="hidden" name="form" value="Sales Division Recruitment" />
+      <div class="grid2">
+        <label>PSN <input type="text" name="psn" required /></label>
+        <label>Discord <input type="text" name="discord" required /></label>
+        <label>Are you 18+?
+          <select name="is_18" required><option value="">Select…</option><option>Yes</option><option>No</option></select>
+        </label>
+        <label>Working Mic?
+          <select name="has_mic" required><option value="">Select…</option><option>Yes</option><option>No</option></select>
+        </label>
+      </div>
+      <label>Why do you want to join sales? <textarea name="why" rows="3" required></textarea></label>
+      <div class="agreements">
+        <label><input type="checkbox" name="agree_terms" value="yes" required /> I agree to the Terms & Conditions and Payment Policy.</label>
+        <label><input type="checkbox" name="agree_rp" value="yes" required /> I understand this is RP‑only.</label>
+        <label><input type="checkbox" name="agree_exclusive" value="yes" required /> I understand Sales is exclusive (not an Operator).</label>
+        <label><input type="checkbox" name="agree_commission" value="yes" required /> Commission is 10% only on contracts I personally secure.</label>
+      </div>
+      <button type="submit">Submit Sales Application</button>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <small>&copy; <span id="year"></span> Vultures Mercenary Company</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
